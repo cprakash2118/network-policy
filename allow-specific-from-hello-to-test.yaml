@@ -1,0 +1,19 @@
+kind: NetworkPolicy
+apiVersion: networking.k8s.io/v1
+metadata:
+  name: allow-specific-from-hello-to-test
+spec:
+  podSelector:
+    matchLabels:
+      deployment: test
+  ingress:
+    - from:
+      - namespaceSelector:
+          matchLabels:
+            network_ns: network-policy
+        podSelector:
+          matchLabels:
+            deployment: hello
+      ports:
+      - port: 8080
+        protocol: TCP

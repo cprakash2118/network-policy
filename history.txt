@@ -1,0 +1,134 @@
+    1  sudo reboot
+    2  oc login -u admin -p redhatocp https://api.ocp4.example.com:6443 
+    3  oc get nodes
+    4  oc version 
+    5  lab start network-policy 
+    6  cd DO280/labs/network-policy/
+    7  ll
+    8  ./display-project-info.sh 
+    9  vim display-project-info.sh 
+   10  ./display-project-info.sh 
+   11  oc new-project --name network-policy 
+   12  oc new-project network-policy 
+   13  oc project -q 
+   14  oc get all
+   15  oc new-app --name hello --image registry.ocp4.example.com:8443/redhattraining/hello-world-nginx:v1.0
+   16  oc new-app --name test --image registry.ocp4.example.com:8443/redhattraining/hello-world-nginx:v1.0
+   17  oc get pods
+   18  oc get asvc
+   19  oc get svc
+   20  oc get route
+   21  oc get pods
+   22  oc new-project different-namespace
+   23  oc new-app --name sample --image registry.ocp4.example.com:8443/redhattraining/hello-world-nginx:v1.0
+   24  oc get pods\
+   25  oc get pods
+   26  ./display-project-info.sh 
+   27  vim display-project-info.sh 
+   28  ./display-project-info.sh 
+   29  vim display-project-info.sh 
+   30  ./display-project-info.sh 
+   31  vim display-project-info.sh 
+   32  ./display-project-info.sh 
+   33  vim display-project-info.sh 
+   34  ./display-project-info.sh 
+   35  oc project network-policy 
+   36  oc expose service hello 
+   37  ./display-project-info.sh 
+   38  oc project -q
+   39  oc project different-namespace 
+   40  oc rsh sample-5c4c7bf8ff-gwmbk 
+   41  ll
+   42  vim deny-all.yaml 
+   43  vim -O deny-all.yaml ../../solutions/network-policy/deny-all.yaml 
+   44  oc apply -f deny-all.yaml 
+   45  oc get networkpolicies.networking.k8s.io 
+   46  vim deny-all.yaml 
+   47  ./display-project-info.sh 
+   48  oc project -q 
+   49  oc delete networkpolicies.networking.k8s.io deny-all 
+   50  oc project network-policy 
+   51  oc apply -f deny-all.yaml 
+   52  oc project -q 
+   53  oc get networkpolicies.networking.k8s.io 
+   54  oc project different-namespace 
+   55  ./display-project-info.sh 
+   56  oc rsh sample-5c4c7bf8ff-gwmbk 
+   57  vim -O allow-specific.yaml ../../solutions/network-policy/allow-specific.yaml 
+   58  oc project -q
+   59  oc project network-policy 
+   60  oc apply -f allow-specific.yaml 
+   61  oc get networkpolicies.networking.k8s.io 
+   62  oc project different-namespace 
+   63  ./display-project-info.sh 
+   64  oc rsh sample-5c4c7bf8ff-gwmbk 
+   65  cat allow-specific.yaml 
+   66  oc get namespaces different-namespace --show-labels | grep ap
+   67  oc get namespaces different-namespace --show-labels | grep cp
+   68  oc label namespaces different-namespace network-cp=different-namespace-cp
+   69  oc get namespaces different-namespace --show-labels | grep cp
+   70  oc project -q
+   71  ./display-project-info.sh 
+   72  oc rsh sample-5c4c7bf8ff-gwmbk 
+   73  ll
+   74  cp -rpv allow-specific.yaml allow-specific-from-sample-to-test.yaml 
+   75  mv allow-specific.yaml allow-specific-from-sample-to-hello.yaml 
+   76  ll
+   77  vim allow-specific-from-sample-to-test.yaml
+   78  oc project -q
+   79  oc project network-policy 
+   80  oc apply -f allow-specific-from-sample-to-test.yaml 
+   81  oc get networkpolicies.networking.k8s.io 
+   82  oc project different-namespace 
+   83  ./display-project-info.sh 
+   84  oc rsh sample-5c4c7bf8ff-gwmbk 
+   85  oc project network-policy 
+   86  ./display-project-info.sh 
+   87  cp -rvp allow-specific-from-sample-to-hello.yaml allow-specific-from-test-to-hello.yaml 
+   88  vim allow-specific-from-test-to-hello.yaml
+   89  oc apply -f allow-specific-from-test-to-hello.yaml 
+   90  oc get networkpolicies.networking.k8s.io 
+   91  ./display-project-info.sh 
+   92  oc rsh test-54d78b7-jmmqq 
+   93  oc label namespaces network-policy network-ns=network-policy
+   94  ./display-project-info.sh 
+   95  oc rsh test-54d78b7-jmmqq 
+   96  cat allow-specific-from-test-to-hello.yaml 
+   97  oc label namespaces network-policy network_ns=network-policy
+   98  oc label namespaces network-policy network-ns-
+   99  ./display-project-info.sh 
+  100  oc rsh test-54d78b7-jmmqq 
+  101  oc rsh hello-7c5959664f-7hpvz 
+  102  cp -rpv allow-specific-from-test-to-hello.yaml allow-specific-from-hello-to-test.yaml 
+  103  vim allow-specific-from-hello-to-test.yaml
+  104  oc apply -f allow-specific-from-hello-to-test.yaml 
+  105  oc get networkpolicies.networking.k8s.io 
+  106  ./display-project-info.sh 
+  107  oc rsh hello-7c5959664f-7hpvz 
+  108  ll
+  109  oc get nodes
+  110  oc get networkpolicies.networking.k8s.io 
+  111  ./display-project-info.sh 
+  112  cat allow-specific-from-hello-to-test.yaml 
+  113  oc explain NetworkPolicy.spec.ingress|less
+  114  oc explain NetworkPolicy.spec.ingress.from|less
+  115  oc get networkpolicies.networking.k8s.io 
+  116  oc get pods
+  117  oc scale --replicas=3 deployment hello 
+  118  oc get pods
+  119  ./display-project-info.sh 
+  120  oc rsh hello-7c5959664f-7hpvz
+  121  ./display-project-info.sh 
+  122  cp -rpv allow-specific-from-hello-to-test.yaml allow-specific-from-hello-to-hello.yaml 
+  123  vim allow-specific-from-hello-to-hello.yaml
+  124  oc apply -f allow-specific-from-hello-to-hello.yaml 
+  125  oc get networkpolicies.networking.k8s.io 
+  126  ./display-project-info.sh 
+  127  oc rsh hello-7c5959664f-7hpvz
+  128  oc get pods
+  129  oc get networkpolicies.networking.k8s.io 
+  130  vim allow-specific-from-hello-to-hello.yaml
+  131  oc get pods
+  132  oc get pods -o wide 
+  133  ll
+  134  history > history.txt 
